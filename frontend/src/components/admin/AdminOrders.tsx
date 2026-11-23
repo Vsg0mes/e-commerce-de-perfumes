@@ -37,7 +37,8 @@ interface Props {
 }
 
 const LIMIT = 10;
-const fieldClass = 'px-3 py-2 border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500';
+const fieldClass =
+  'px-3.5 py-2 border border-[#27272a] bg-[#080808] text-gray-100 placeholder-gray-500 rounded-xl text-sm focus:outline-none focus:border-[#D4AF37] focus:ring-1 focus:ring-[#D4AF37]/40 transition-colors';
 const CONFIRM_TEXT: Partial<Record<OrderStatus, string>> = {
   CANCELLED: 'Cancelar este pedido? Esta ação é irreversível.',
   DELIVERED: 'Marcar como entregue? Esta ação é irreversível.',
@@ -244,7 +245,7 @@ export function AdminOrders({ onMessage, initialManualReviewOnly = false }: Prop
     <div>
       <div className="flex flex-wrap gap-3 mb-6">
         <div className="relative flex-1 min-w-[220px]">
-          <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+          <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" />
           <input
             value={search}
             onChange={e => setSearch(e.target.value)}
@@ -264,7 +265,7 @@ export function AdminOrders({ onMessage, initialManualReviewOnly = false }: Prop
           <option value="desc">Mais recentes</option>
           <option value="asc">Mais antigos</option>
         </select>
-        <label className="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-amber-300 dark:border-amber-800 bg-amber-50/60 dark:bg-amber-950/30 text-sm font-medium text-amber-800 dark:text-amber-200 cursor-pointer select-none">
+        <label className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-[#D4AF37]/40 bg-[#121214] text-sm font-medium text-[#D4AF37] cursor-pointer select-none hover:border-[#D4AF37] transition-colors">
           <input
             type="checkbox"
             checked={onlyManualReview}
@@ -272,7 +273,7 @@ export function AdminOrders({ onMessage, initialManualReviewOnly = false }: Prop
               setOnlyManualReview(e.target.checked);
               setPage(1);
             }}
-            className="rounded text-amber-600 focus:ring-amber-500"
+            className="rounded accent-[#D4AF37] focus:ring-[#D4AF37]"
           />
           <span>Somente pedidos para revisão</span>
         </label>
@@ -280,16 +281,16 @@ export function AdminOrders({ onMessage, initialManualReviewOnly = false }: Prop
           type="button"
           onClick={handleExportCsv}
           disabled={exporting}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-emerald-600 text-white text-sm font-medium hover:bg-emerald-700 disabled:opacity-50 transition-colors"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#D4AF37] text-[#080808] text-xs font-cinzel uppercase tracking-wider font-semibold hover:bg-[#E5C358] disabled:opacity-50 transition-colors"
         >
           <Download size={16} />
           {exporting ? 'Exportando...' : 'Exportar CSV'}
         </button>
       </div>
 
-      <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm overflow-x-auto">
+      <div className="bg-[#121214] rounded-2xl border border-[#27272a] shadow-sm overflow-x-auto">
         <table className="w-full text-sm text-left">
-          <thead className="bg-gray-50 dark:bg-gray-800/50 text-xs uppercase text-gray-500 dark:text-gray-400">
+          <thead className="bg-[#18181b] text-xs uppercase tracking-wider text-gray-400 border-b border-[#27272a]">
             <tr>
               <th className="px-4 py-3 w-8" />
               <th className="px-4 py-3">Pedido</th>
@@ -301,12 +302,12 @@ export function AdminOrders({ onMessage, initialManualReviewOnly = false }: Prop
               <th className="px-4 py-3">Ações</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-gray-100 dark:divide-gray-800 text-gray-700 dark:text-gray-300">
+          <tbody className="divide-y divide-[#222226] text-gray-300">
             {loading && orders.length === 0 && (
-              <tr><td colSpan={8} className="px-4 py-10 text-center text-gray-500 dark:text-gray-400">Carregando...</td></tr>
+              <tr><td colSpan={8} className="px-4 py-10 text-center text-gray-400">Carregando...</td></tr>
             )}
             {!loading && orders.length === 0 && (
-              <tr><td colSpan={8} className="px-4 py-10 text-center text-gray-500 dark:text-gray-400">Nenhum pedido encontrado.</td></tr>
+              <tr><td colSpan={8} className="px-4 py-10 text-center text-gray-400">Nenhum pedido encontrado.</td></tr>
             )}
             {orders.map(order => {
               const isOpen = expanded === order.id;
@@ -315,19 +316,24 @@ export function AdminOrders({ onMessage, initialManualReviewOnly = false }: Prop
               const canRefund = order.status === 'PAID' || order.status === 'PROCESSING' || isLatePaidCancelled;
               return (
                 <Fragment key={order.id}>
-                  <tr className={`${loading ? 'opacity-60' : ''} ${order.needsManualReview ? 'bg-amber-50/40 dark:bg-amber-950/20' : ''}`}>
+                  <tr className={`${loading ? 'opacity-60' : ''} hover:bg-[#18181b] transition-colors ${order.needsManualReview ? 'bg-[#D4AF37]/5' : ''}`}>
                     <td className="px-4 py-3">
-                      <button onClick={() => setExpanded(isOpen ? null : order.id)} aria-label={isOpen ? 'Recolher detalhes' : 'Expandir detalhes'} aria-expanded={isOpen}>
+                      <button
+                        onClick={() => setExpanded(isOpen ? null : order.id)}
+                        aria-label={isOpen ? 'Recolher detalhes' : 'Expandir detalhes'}
+                        aria-expanded={isOpen}
+                        className="text-gray-400 hover:text-[#D4AF37]"
+                      >
                         {isOpen ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
                       </button>
                     </td>
-                    <td className="px-4 py-3 font-mono font-semibold text-gray-900 dark:text-gray-100">
+                    <td className="px-4 py-3 font-mono font-semibold text-white">
                       <div className="flex items-center gap-2">
                         <span>{shortOrderId(order.id)}</span>
                         {order.needsManualReview && (
                           <span
                             title={getManualReviewReason(order)}
-                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-sans font-semibold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 border border-amber-300 dark:border-amber-800"
+                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-sans font-semibold bg-[#D4AF37]/15 text-[#D4AF37] border border-[#D4AF37]/40"
                           >
                             <AlertTriangle size={12} />
                             Revisar
@@ -337,10 +343,10 @@ export function AdminOrders({ onMessage, initialManualReviewOnly = false }: Prop
                     </td>
                     <td className="px-4 py-3 whitespace-nowrap">{formatDate(order.createdAt)}</td>
                     <td className="px-4 py-3">
-                      <div className="font-medium text-gray-900 dark:text-gray-100">{order.user?.name}</div>
-                      <div className="text-xs text-gray-500 dark:text-gray-400">{order.user?.email}</div>
+                      <div className="font-medium text-white">{order.user?.name}</div>
+                      <div className="text-xs text-gray-400">{order.user?.email}</div>
                     </td>
-                    <td className="px-4 py-3 text-right whitespace-nowrap">{formatBRL(order.totalAmount)}</td>
+                    <td className="px-4 py-3 text-right whitespace-nowrap font-medium text-white">{formatBRL(order.totalAmount)}</td>
                     <td className="px-4 py-3">
                       <span className={`px-2.5 py-1 rounded-full text-xs font-semibold ${ORDER_STATUS_COLOR[order.status]}`}>
                         {ORDER_STATUS_LABEL[order.status]}
@@ -353,7 +359,7 @@ export function AdminOrders({ onMessage, initialManualReviewOnly = false }: Prop
                     </td>
                     <td className="px-4 py-3">
                       {options.length === 0 && !canRefund && !order.needsManualReview ? (
-                        <span className="text-xs text-gray-400">
+                        <span className="text-xs text-gray-500">
                           {order.paymentStatus === 'REFUNDED' ? 'Cancelado e reembolsado' : 'Estado final'}
                         </span>
                       ) : (
@@ -379,7 +385,7 @@ export function AdminOrders({ onMessage, initialManualReviewOnly = false }: Prop
                               type="button"
                               disabled={updating === order.id}
                               onClick={() => handleRefund(order)}
-                              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium text-red-700 dark:text-red-300 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 hover:bg-red-100 dark:hover:bg-red-900/50 disabled:opacity-50 transition-colors"
+                              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium text-red-300 bg-red-950/40 border border-red-800/60 hover:bg-red-900/50 disabled:opacity-50 transition-colors"
                             >
                               <RotateCcw size={14} />
                               Cancelar e reembolsar
@@ -390,7 +396,7 @@ export function AdminOrders({ onMessage, initialManualReviewOnly = false }: Prop
                               type="button"
                               disabled={updating === order.id}
                               onClick={() => handleMarkReviewed(order)}
-                              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium text-amber-800 dark:text-amber-200 bg-amber-100/80 dark:bg-amber-950/60 border border-amber-300 dark:border-amber-800 hover:bg-amber-200/80 dark:hover:bg-amber-900/60 disabled:opacity-50 transition-colors"
+                              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium text-[#D4AF37] bg-[#D4AF37]/10 border border-[#D4AF37]/40 hover:bg-[#D4AF37]/20 disabled:opacity-50 transition-colors"
                             >
                               <CheckCircle2 size={14} />
                               Marcar como revisado
@@ -401,15 +407,15 @@ export function AdminOrders({ onMessage, initialManualReviewOnly = false }: Prop
                     </td>
                   </tr>
                   {isOpen && (
-                    <tr className="bg-gray-50 dark:bg-gray-800/30">
+                    <tr className="bg-[#080808]">
                       <td colSpan={8} className="px-6 py-4 space-y-4">
                         {order.needsManualReview && (
-                          <div className="p-4 rounded-xl border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200 flex flex-wrap items-center justify-between gap-4">
+                          <div className="p-4 rounded-xl border border-[#D4AF37]/40 bg-[#121214] text-gray-200 flex flex-wrap items-center justify-between gap-4">
                             <div className="flex items-start gap-3 max-w-2xl">
-                              <AlertTriangle size={20} className="text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+                              <AlertTriangle size={20} className="text-[#D4AF37] shrink-0 mt-0.5" />
                               <div className="text-sm">
-                                <p className="font-semibold">Atenção: este pedido requer revisão manual</p>
-                                <p className="text-xs text-amber-800 dark:text-amber-300 mt-1">
+                                <p className="font-semibold text-white">Atenção: este pedido requer revisão manual</p>
+                                <p className="text-xs text-gray-300 mt-1">
                                   {getManualReviewReason(order)}
                                 </p>
                               </div>
@@ -420,7 +426,7 @@ export function AdminOrders({ onMessage, initialManualReviewOnly = false }: Prop
                                   type="button"
                                   disabled={updating === order.id}
                                   onClick={() => handleRefund(order)}
-                                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium text-white bg-red-600 hover:bg-red-700 disabled:opacity-50 transition-colors"
+                                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium text-white bg-red-600 hover:bg-red-700 disabled:opacity-50 transition-colors"
                                 >
                                   <RotateCcw size={14} />
                                   Cancelar e reembolsar
@@ -430,7 +436,7 @@ export function AdminOrders({ onMessage, initialManualReviewOnly = false }: Prop
                                 type="button"
                                 disabled={updating === order.id}
                                 onClick={() => handleMarkReviewed(order)}
-                                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium text-amber-900 dark:text-amber-100 bg-amber-200 dark:bg-amber-900 hover:bg-amber-300 dark:hover:bg-amber-800 disabled:opacity-50 transition-colors"
+                                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-[#080808] bg-[#D4AF37] hover:bg-[#E5C358] disabled:opacity-50 transition-colors"
                               >
                                 <CheckCircle2 size={14} />
                                 Marcar como revisado
@@ -441,9 +447,9 @@ export function AdminOrders({ onMessage, initialManualReviewOnly = false }: Prop
                         {shippingFor === order.id && (
                           <form
                             onSubmit={e => { e.preventDefault(); submitTracking(order); }}
-                            className="flex flex-wrap items-center gap-3 p-3 rounded-lg border border-indigo-200 dark:border-indigo-800 bg-indigo-50 dark:bg-indigo-950/30"
+                            className="flex flex-wrap items-center gap-3 p-3 rounded-xl border border-[#D4AF37]/40 bg-[#121214]"
                           >
-                            <Truck size={18} className="text-indigo-600 dark:text-indigo-400" />
+                            <Truck size={18} className="text-[#D4AF37]" />
                             <input
                               autoFocus
                               required
@@ -453,17 +459,17 @@ export function AdminOrders({ onMessage, initialManualReviewOnly = false }: Prop
                               placeholder="Código de rastreio (obrigatório)"
                               className={`${fieldClass} flex-1 min-w-[200px]`}
                             />
-                            <button type="submit" disabled={updating === order.id} className="px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 disabled:opacity-50">
+                            <button type="submit" disabled={updating === order.id} className="px-4 py-2 rounded-xl bg-[#D4AF37] text-[#080808] text-xs font-cinzel uppercase tracking-wider font-semibold hover:bg-[#E5C358] disabled:opacity-50">
                               Confirmar envio
                             </button>
-                            <button type="button" onClick={() => setShippingFor(null)} className="px-4 py-2 rounded-lg text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800">
+                            <button type="button" onClick={() => setShippingFor(null)} className="px-4 py-2 rounded-xl text-sm text-gray-300 hover:bg-[#18181b]">
                               Cancelar
                             </button>
                           </form>
                         )}
                         <div className="grid gap-4 md:grid-cols-2">
                           <div>
-                            <p className="font-semibold text-gray-900 dark:text-gray-100 mb-2">Itens</p>
+                            <p className="font-semibold text-white mb-2">Itens</p>
                             <ul className="space-y-1">
                               {order.items.map(i => (
                                 <li key={i.id} className="flex justify-between gap-4">
@@ -471,19 +477,19 @@ export function AdminOrders({ onMessage, initialManualReviewOnly = false }: Prop
                                   <span>{formatBRL(i.price * i.quantity)}</span>
                                 </li>
                               ))}
-                              <li className="flex justify-between gap-4 text-gray-500 dark:text-gray-400"><span>Frete</span><span>{formatBRL(order.shippingAmount)}</span></li>
+                              <li className="flex justify-between gap-4 text-gray-400"><span>Frete</span><span>{formatBRL(order.shippingAmount)}</span></li>
                             </ul>
                           </div>
                           <div className="space-y-1">
-                            <p className="font-semibold text-gray-900 dark:text-gray-100 mb-2">Entrega e contato</p>
+                            <p className="font-semibold text-white mb-2">Entrega e contato</p>
                             <p>{formatAddress(order.address)}</p>
                             <p>Telefone: {order.user?.phone || '—'}</p>
-                            {order.trackingCode && <p>Rastreio: <span className="font-mono font-semibold">{order.trackingCode}</span></p>}
+                            {order.trackingCode && <p>Rastreio: <span className="font-mono font-semibold text-[#D4AF37]">{order.trackingCode}</span></p>}
                             {order.shippedAt && <p>Enviado em {formatDate(order.shippedAt)}</p>}
                             {order.deliveredAt && <p>Entregue em {formatDate(order.deliveredAt)}</p>}
                             {order.cancelledAt && <p>Cancelado em {formatDate(order.cancelledAt)}</p>}
                             {order.paymentStatus === 'REFUNDED' && (
-                              <p className="text-purple-700 dark:text-purple-300 font-medium">
+                              <p className="text-[#D4AF37] font-medium">
                                 Reembolso integral processado ({formatBRL(order.totalAmount)})
                               </p>
                             )}
@@ -500,11 +506,11 @@ export function AdminOrders({ onMessage, initialManualReviewOnly = false }: Prop
       </div>
 
       {pagination && pagination.totalPages > 1 && (
-        <div className="flex items-center justify-between mt-4 text-sm text-gray-600 dark:text-gray-300">
+        <div className="flex items-center justify-between mt-4 text-sm text-gray-300">
           <span>{pagination.total} pedidos · página {pagination.page} de {pagination.totalPages}</span>
           <div className="flex gap-2">
-            <button disabled={page <= 1} onClick={() => setPage(p => p - 1)} className="px-3 py-1.5 rounded-lg border border-gray-300 dark:border-gray-700 disabled:opacity-40">Anterior</button>
-            <button disabled={page >= pagination.totalPages} onClick={() => setPage(p => p + 1)} className="px-3 py-1.5 rounded-lg border border-gray-300 dark:border-gray-700 disabled:opacity-40">Próxima</button>
+            <button disabled={page <= 1} onClick={() => setPage(p => p - 1)} className="px-3.5 py-1.5 rounded-xl border border-[#27272a] bg-[#080808] hover:border-[#D4AF37]/50 disabled:opacity-40 transition-colors">Anterior</button>
+            <button disabled={page >= pagination.totalPages} onClick={() => setPage(p => p + 1)} className="px-3.5 py-1.5 rounded-xl border border-[#27272a] bg-[#080808] hover:border-[#D4AF37]/50 disabled:opacity-40 transition-colors">Próxima</button>
           </div>
         </div>
       )}

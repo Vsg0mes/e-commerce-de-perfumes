@@ -17,7 +17,7 @@ interface Props {
 }
 
 const fieldClass =
-  'px-3 py-2 border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500';
+  'px-3.5 py-2 border border-[#27272a] bg-[#080808] text-gray-100 placeholder-gray-500 rounded-xl text-sm focus:outline-none focus:border-[#D4AF37] focus:ring-1 focus:ring-[#D4AF37]/40 transition-colors';
 
 function EntityManager({
   title,
@@ -100,8 +100,8 @@ function EntityManager({
   };
 
   return (
-    <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 p-6 shadow-sm">
-      <h2 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">{title}</h2>
+    <div className="bg-[#121214] rounded-2xl border border-[#27272a] p-6 shadow-sm">
+      <h2 className="text-lg font-serif font-semibold text-white mb-4">{title}</h2>
 
       <form onSubmit={handleCreate} className="flex gap-2 mb-5">
         <input
@@ -115,18 +115,18 @@ function EntityManager({
         <button
           type="submit"
           disabled={busy}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 disabled:opacity-50"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#D4AF37] text-[#080808] text-xs font-cinzel uppercase tracking-wider font-semibold hover:bg-[#E5C358] disabled:opacity-50 transition-colors"
         >
           <Plus size={16} /> Adicionar
         </button>
       </form>
 
       {items.length === 0 ? (
-        <p className="text-sm text-gray-500 dark:text-gray-400 text-center py-6">
+        <p className="text-sm text-gray-400 text-center py-6">
           Nenhum registro cadastrado.
         </p>
       ) : (
-        <ul className="divide-y divide-gray-100 dark:divide-gray-800">
+        <ul className="divide-y divide-[#222226]">
           {items.map((item) => {
             const count = item._count?.products ?? 0;
             const isEditing = editingId === item.id;
@@ -145,7 +145,7 @@ function EntityManager({
                       type="button"
                       onClick={() => handleRename(item.id)}
                       disabled={busy}
-                      className="p-2 rounded-lg bg-emerald-600 text-white hover:bg-emerald-700"
+                      className="p-2 rounded-lg bg-[#D4AF37] text-[#080808] hover:bg-[#E5C358]"
                       title="Salvar"
                     >
                       <Check size={15} />
@@ -153,7 +153,7 @@ function EntityManager({
                     <button
                       type="button"
                       onClick={() => setEditingId(null)}
-                      className="p-2 rounded-lg text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800"
+                      className="p-2 rounded-lg text-gray-400 hover:bg-[#18181b]"
                       title="Cancelar"
                     >
                       <X size={15} />
@@ -162,7 +162,7 @@ function EntityManager({
                 ) : (
                   <>
                     <div>
-                      <span className="text-sm font-medium text-gray-900 dark:text-gray-100">
+                      <span className="text-sm font-medium text-white">
                         {item.name}
                       </span>
                       <span className="ml-2 text-xs text-gray-400">
@@ -176,7 +176,7 @@ function EntityManager({
                           setEditingId(item.id);
                           setEditingName(item.name);
                         }}
-                        className="p-2 rounded-lg text-gray-500 hover:text-indigo-600 hover:bg-gray-100 dark:hover:bg-gray-800"
+                        className="p-2 rounded-lg text-gray-400 hover:text-[#D4AF37] hover:bg-[#18181b] transition-colors"
                         title="Renomear"
                       >
                         <Pencil size={15} />
@@ -185,7 +185,7 @@ function EntityManager({
                         type="button"
                         onClick={() => handleDelete(item)}
                         disabled={busy}
-                        className="p-2 rounded-lg text-gray-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/30"
+                        className="p-2 rounded-lg text-gray-400 hover:text-red-400 hover:bg-red-950/30 transition-colors"
                         title="Excluir"
                       >
                         <Trash2 size={15} />

@@ -23,8 +23,8 @@ interface Props {
 }
 
 const fieldClass =
-  'w-full px-3 py-2 border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500';
-const labelClass = 'block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1';
+  'w-full px-3.5 py-2 border border-[#27272a] bg-[#080808] text-gray-100 placeholder-gray-500 rounded-xl text-sm focus:outline-none focus:border-[#D4AF37] focus:ring-1 focus:ring-[#D4AF37]/40 transition-colors';
+const labelClass = 'block text-xs uppercase tracking-wider font-medium text-gray-300 mb-1.5';
 
 const toLocalDatetimeInput = (iso?: string) => {
   const d = iso ? new Date(iso) : new Date();
@@ -155,18 +155,18 @@ export function AdminCoupons({ onMessage }: Props) {
     <div className="space-y-6">
       <form
         onSubmit={handleSubmit}
-        className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 p-6 shadow-sm space-y-4"
+        className="bg-[#121214] rounded-2xl border border-[#27272a] p-6 shadow-sm space-y-4"
       >
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-semibold text-gray-900 dark:text-gray-100 flex items-center gap-2">
-            <Ticket size={20} className="text-indigo-500" />
+          <h2 className="text-lg font-serif font-semibold text-white flex items-center gap-2">
+            <Ticket size={20} className="text-[#D4AF37]" />
             {editingId ? `Editar Cupom: ${form.code}` : 'Criar Novo Cupom'}
           </h2>
           {editingId && (
             <button
               type="button"
               onClick={resetForm}
-              className="text-xs text-gray-500 hover:underline"
+              className="text-xs text-[#D4AF37] hover:underline"
             >
               Cancelar edição
             </button>
@@ -266,12 +266,12 @@ export function AdminCoupons({ onMessage }: Props) {
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-          <label className="inline-flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300 cursor-pointer">
+          <label className="inline-flex items-center gap-2 text-sm text-gray-300 cursor-pointer">
             <input
               type="checkbox"
               checked={form.isActive}
               onChange={(e) => setForm({ ...form, isActive: e.target.checked })}
-              className="rounded text-indigo-600 focus:ring-indigo-500"
+              className="rounded accent-[#D4AF37] focus:ring-[#D4AF37]"
             />
             <span>Cupom ativo</span>
           </label>
@@ -279,7 +279,7 @@ export function AdminCoupons({ onMessage }: Props) {
           <button
             type="submit"
             disabled={busy}
-            className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#D4AF37] text-[#080808] text-xs font-cinzel uppercase tracking-wider font-semibold hover:bg-[#E5C358] shadow-[0_0_20px_rgba(212,175,55,0.25)] disabled:opacity-50 transition-all"
           >
             <Plus size={16} />
             {editingId ? 'Salvar Alterações' : 'Criar Cupom'}
@@ -287,9 +287,9 @@ export function AdminCoupons({ onMessage }: Props) {
         </div>
       </form>
 
-      <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm overflow-x-auto">
+      <div className="bg-[#121214] rounded-2xl border border-[#27272a] shadow-sm overflow-x-auto">
         <table className="w-full text-sm text-left">
-          <thead className="bg-gray-50 dark:bg-gray-800/50 text-xs uppercase text-gray-500 dark:text-gray-400">
+          <thead className="bg-[#18181b] text-xs uppercase tracking-wider text-gray-400 border-b border-[#27272a]">
             <tr>
               <th className="px-4 py-3">Código</th>
               <th className="px-4 py-3">Desconto</th>
@@ -300,17 +300,17 @@ export function AdminCoupons({ onMessage }: Props) {
               <th className="px-4 py-3 text-right">Ações</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-gray-100 dark:divide-gray-800 text-gray-700 dark:text-gray-300">
+          <tbody className="divide-y divide-[#222226] text-gray-300">
             {loading && coupons.length === 0 && (
               <tr>
-                <td colSpan={7} className="px-4 py-10 text-center text-gray-500">
+                <td colSpan={7} className="px-4 py-10 text-center text-gray-400">
                   Carregando cupons...
                 </td>
               </tr>
             )}
             {!loading && coupons.length === 0 && (
               <tr>
-                <td colSpan={7} className="px-4 py-10 text-center text-gray-500">
+                <td colSpan={7} className="px-4 py-10 text-center text-gray-400">
                   Nenhum cupom cadastrado.
                 </td>
               </tr>
@@ -318,26 +318,26 @@ export function AdminCoupons({ onMessage }: Props) {
             {coupons.map((c) => {
               const expired = new Date(c.expirationDate).getTime() < Date.now();
               return (
-                <tr key={c.id}>
-                  <td className="px-4 py-3 font-mono font-bold text-gray-900 dark:text-gray-100">
+                <tr key={c.id} className="hover:bg-[#18181b] transition-colors">
+                  <td className="px-4 py-3 font-mono font-bold text-[#D4AF37]">
                     {c.code}
                   </td>
-                  <td className="px-4 py-3 font-medium">
+                  <td className="px-4 py-3 font-medium text-white">
                     {c.discountType === 'PERCENTAGE'
                       ? `${Number(c.discountValue)}%`
                       : formatBRL(Number(c.discountValue))}
                   </td>
-                  <td className="px-4 py-3 text-xs">
+                  <td className="px-4 py-3 text-xs text-gray-300">
                     {c.minOrderAmount != null && Number(c.minOrderAmount) > 0
                       ? formatBRL(Number(c.minOrderAmount))
                       : 'Sem mínimo'}
                   </td>
-                  <td className="px-4 py-3 text-xs">
+                  <td className="px-4 py-3 text-xs text-gray-400">
                     <div>De: {formatDate(c.startDate)}</div>
                     <div>Até: {formatDate(c.expirationDate)}</div>
                   </td>
                   <td className="px-4 py-3 text-center">
-                    <span className="font-semibold">{c.usedCount}</span>
+                    <span className="font-semibold text-white">{c.usedCount}</span>
                     <span className="text-gray-400">
                       {' '}
                       / {c.usageLimit != null ? c.usageLimit : '∞'}
@@ -347,10 +347,10 @@ export function AdminCoupons({ onMessage }: Props) {
                     <span
                       className={`px-2.5 py-1 rounded-full text-xs font-semibold ${
                         !c.isActive
-                          ? 'bg-gray-200 text-gray-700 dark:bg-gray-800 dark:text-gray-400'
+                          ? 'bg-[#18181b] text-gray-400 border border-[#27272a]'
                           : expired
-                          ? 'bg-red-100 text-red-800 dark:bg-red-950 dark:text-red-300'
-                          : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
+                          ? 'bg-red-950/60 text-red-300 border border-red-800/50'
+                          : 'bg-emerald-950/60 text-emerald-300 border border-emerald-800/50'
                       }`}
                     >
                       {!c.isActive ? 'Inativo' : expired ? 'Expirado' : 'Ativo'}
@@ -361,7 +361,7 @@ export function AdminCoupons({ onMessage }: Props) {
                       <button
                         type="button"
                         onClick={() => handleEdit(c)}
-                        className="p-2 rounded-lg text-gray-500 hover:text-indigo-600 hover:bg-gray-100 dark:hover:bg-gray-800"
+                        className="p-2 rounded-lg text-gray-400 hover:text-[#D4AF37] hover:bg-[#18181b] transition-colors"
                         title="Editar"
                       >
                         <Pencil size={15} />
@@ -370,7 +370,7 @@ export function AdminCoupons({ onMessage }: Props) {
                         type="button"
                         onClick={() => handleDelete(c)}
                         disabled={busy}
-                        className="p-2 rounded-lg text-gray-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/30"
+                        className="p-2 rounded-lg text-gray-400 hover:text-red-400 hover:bg-red-950/30 transition-colors"
                         title="Excluir"
                       >
                         <Trash2 size={15} />

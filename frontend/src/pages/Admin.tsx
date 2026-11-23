@@ -13,6 +13,7 @@ import {
   Search,
   Power,
   Package,
+  Sparkles,
 } from 'lucide-react';
 import { useAuthStore } from '../store/authStore';
 import { AdminOrders } from '../components/admin/AdminOrders';
@@ -72,8 +73,8 @@ interface ProductFieldsProps {
 }
 
 const inputClass =
-  'w-full px-4 py-2.5 border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500';
-const labelClass = 'block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1';
+  'w-full px-4 py-2.5 border border-[#27272a] bg-[#080808] text-gray-100 placeholder-gray-500 rounded-xl text-sm focus:outline-none focus:border-[#D4AF37] focus:ring-1 focus:ring-[#D4AF37]/40 transition-colors';
+const labelClass = 'block text-xs uppercase tracking-wider font-medium text-gray-300 mb-1.5';
 
 function ProductFields({
   data,
@@ -244,26 +245,24 @@ function ProductFields({
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-          Foto do Produto
-        </label>
+        <label className={labelClass}>Foto do Produto</label>
 
         <div className="space-y-4">
           {!preview ? (
             <div
               onClick={() => fileInputRef.current?.click()}
-              className="border-2 border-dashed border-gray-200 dark:border-gray-700 rounded-xl p-6 text-center cursor-pointer hover:border-indigo-500 dark:hover:border-indigo-400 hover:bg-indigo-50/30 dark:hover:bg-indigo-950/20 transition-all group"
+              className="border-2 border-dashed border-[#27272a] rounded-xl p-6 text-center cursor-pointer hover:border-[#D4AF37] hover:bg-[#D4AF37]/5 transition-all group"
             >
-              <div className="mx-auto w-12 h-12 rounded-full bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+              <div className="mx-auto w-12 h-12 rounded-full bg-[#D4AF37]/10 border border-[#D4AF37]/25 text-[#D4AF37] flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
                 <Upload size={22} />
               </div>
-              <p className="text-sm font-medium text-gray-700 dark:text-gray-200">
+              <p className="text-sm font-medium text-gray-200">
                 Clique para fazer upload da foto
               </p>
-              <p className="text-xs text-gray-400 dark:text-gray-500 mt-1">PNG, JPG ou WEBP até 5MB</p>
+              <p className="text-xs text-gray-400 mt-1">PNG, JPG ou WEBP até 5MB</p>
             </div>
           ) : (
-            <div className="relative inline-block border border-gray-200 dark:border-gray-700 rounded-xl p-2 bg-gray-50 dark:bg-gray-800">
+            <div className="relative inline-block border border-[#27272a] rounded-xl p-2 bg-[#080808]">
               <img
                 src={preview}
                 alt="Preview"
@@ -275,7 +274,7 @@ function ProductFields({
               <button
                 type="button"
                 onClick={onRemove}
-                className="absolute -top-2 -right-2 p-1.5 bg-red-500 text-white rounded-full hover:bg-red-600 shadow-md transition-colors"
+                className="absolute -top-2 -right-2 p-1.5 bg-red-600 text-white rounded-full hover:bg-red-700 shadow-md transition-colors"
                 title="Remover imagem"
               >
                 <X size={16} />
@@ -284,7 +283,7 @@ function ProductFields({
           )}
 
           {preview && previewError && (
-            <p className="text-xs text-red-500">
+            <p className="text-xs text-red-400">
               Não foi possível carregar esta imagem. Use o link direto da imagem (.jpg, .png, .webp) ou envie o arquivo.
             </p>
           )}
@@ -298,7 +297,7 @@ function ProductFields({
           />
 
           <div>
-            <p className="text-xs font-medium text-gray-400 dark:text-gray-500 uppercase tracking-wider mb-2">
+            <p className="text-xs font-medium text-gray-400 uppercase tracking-wider mb-2">
               ou insira a URL da imagem
             </p>
             <div className="relative">
@@ -314,7 +313,7 @@ function ProductFields({
                   onUrlTyped();
                   setPreview(e.target.value || null);
                 }}
-                className="w-full pl-10 pr-4 py-2.5 border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className={`${inputClass} pl-10`}
               />
             </div>
           </div>
@@ -334,22 +333,22 @@ interface AccordionProps {
 
 function Accordion({ title, icon, open, onToggle, children }: AccordionProps) {
   return (
-    <div className="bg-white dark:bg-gray-900 shadow-sm rounded-2xl border border-gray-100 dark:border-gray-800 mb-6 overflow-hidden">
+    <div className="bg-[#121214] shadow-sm rounded-2xl border border-[#27272a] mb-6 overflow-hidden">
       <button
         type="button"
         onClick={onToggle}
         aria-expanded={open}
-        className="w-full flex items-center justify-between px-8 py-5 text-left hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors"
+        className="w-full flex items-center justify-between px-8 py-5 text-left hover:bg-[#18181b] transition-colors"
       >
-        <span className="text-xl font-bold text-gray-900 dark:text-gray-100 flex items-center gap-2">
+        <span className="text-xl font-serif font-semibold text-white flex items-center gap-2.5">
           {icon}
           {title}
         </span>
-        <span className="text-indigo-600 dark:text-indigo-400">
+        <span className="text-[#D4AF37]">
           {open ? <Minus size={24} /> : <Plus size={24} />}
         </span>
       </button>
-      {open && <div className="px-8 pb-8">{children}</div>}
+      {open && <div className="px-8 pb-8 pt-2 border-t border-[#1f1f23]">{children}</div>}
     </div>
   );
 }
@@ -665,11 +664,11 @@ export function Admin() {
   if (user?.role !== 'ADMIN') {
     return (
       <div className="max-w-7xl mx-auto px-4 py-16 text-center">
-        <div className="inline-flex items-center justify-center p-4 bg-red-50 dark:bg-red-950/30 text-red-500 rounded-full mb-4">
+        <div className="inline-flex items-center justify-center p-4 bg-red-500/10 border border-red-500/30 text-red-400 rounded-full mb-4">
           <AlertCircle size={32} />
         </div>
-        <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100">Acesso Restrito</h2>
-        <p className="text-gray-500 dark:text-gray-400 mt-2">
+        <h2 className="text-2xl font-serif font-bold text-white">Acesso Restrito</h2>
+        <p className="text-gray-400 mt-2">
           Você precisa de permissão de administrador para acessar esta área.
         </p>
       </div>
@@ -686,431 +685,439 @@ export function Admin() {
   ];
 
   const filterSelectClass =
-    'px-3 py-2 border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500';
+    'px-3.5 py-2 border border-[#27272a] bg-[#080808] text-gray-100 placeholder-gray-500 rounded-xl text-sm focus:outline-none focus:border-[#D4AF37] focus:ring-1 focus:ring-[#D4AF37]/40 transition-colors';
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <div className="flex items-center justify-between mb-8 pb-6 border-b border-gray-200 dark:border-gray-800">
-        <div>
-          <h1 className="text-3xl font-serif font-bold text-gray-900 dark:text-gray-100">
-            Painel Administrativo
-          </h1>
-          <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
-            Gerencie catálogo, estoque, pedidos e clientes da loja
-          </p>
-        </div>
-        <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-300">
-          Admin Logado
-        </span>
-      </div>
-
-      {message && (
-        <div
-          role="alert"
-          className={`fixed top-24 right-6 z-50 max-w-sm shadow-xl p-4 rounded-xl flex items-center gap-3 ${
-            message.type === 'success'
-              ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800'
-              : 'bg-red-50 dark:bg-red-950/40 text-red-800 dark:text-red-300 border border-red-200 dark:border-red-800'
-          }`}
-        >
-          {message.type === 'success' ? <CheckCircle2 size={20} /> : <AlertCircle size={20} />}
-          <span className="text-sm font-medium">{message.text}</span>
-        </div>
-      )}
-
-      <div className="flex flex-wrap gap-2 mb-6" role="tablist">
-        {tabs.map(([key, label]) => (
-          <button
-            key={key}
-            role="tab"
-            aria-selected={tab === key}
-            onClick={() => {
-              if (key === 'orders') setOrdersManualReviewOnly(false);
-              setTab(key);
-            }}
-            className={`px-5 py-2 rounded-lg text-sm font-medium transition-colors ${
-              tab === key
-                ? 'bg-indigo-600 text-white'
-                : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700'
-            }`}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
-
-      {tab === 'dashboard' && (
-        <AdminDashboard
-          onOpenManualReviewOrders={() => {
-            setOrdersManualReviewOnly(true);
-            setTab('orders');
-          }}
-        />
-      )}
-
-      {tab === 'orders' && (
-        <AdminOrders onMessage={setMessage} initialManualReviewOnly={ordersManualReviewOnly} />
-      )}
-
-      {tab === 'customers' && <AdminCustomers />}
-
-      {tab === 'coupons' && <AdminCoupons onMessage={setMessage} />}
-
-      {tab === 'catalog' && (
-        <AdminBrandsCategories
-          brands={brands}
-          categories={categories}
-          onRefresh={fetchOptions}
-          onMessage={setMessage}
-        />
-      )}
-
-      {tab === 'products' && (
-        <div className="space-y-6">
-          <Accordion
-            title="Cadastrar Novo Produto"
-            icon={<PlusCircle className="text-indigo-600 dark:text-indigo-400" size={24} />}
-            open={isCreateOpen}
-            onToggle={() => setIsCreateOpen((v) => !v)}
-          >
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <ProductFields
-                data={formData}
-                setData={setFormData}
-                brands={brands}
-                categories={categories}
-                preview={imagePreview}
-                setPreview={setImagePreview}
-                fileInputRef={fileInputRef}
-                onFileChange={handleImageChange}
-                onRemove={removeImage}
-                onUrlTyped={clearFile}
-              />
-
-              <button
-                type="submit"
-                disabled={loading}
-                className="w-full py-3 px-4 bg-indigo-600 text-white font-medium rounded-lg hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all flex justify-center items-center gap-2"
-              >
-                {loading ? 'Cadastrando...' : 'Cadastrar Perfume'}
-              </button>
-            </form>
-          </Accordion>
-
-          {/* Filtros e tabela paginada de produtos */}
-          <div className="bg-white dark:bg-gray-900 shadow-sm rounded-2xl border border-gray-100 dark:border-gray-800 p-6">
-            <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-              <h2 className="text-lg font-bold text-gray-900 dark:text-gray-100">
-                Catálogo de Produtos
-              </h2>
-              <span className="text-xs text-gray-500 dark:text-gray-400">
-                Clique em um produto para editar seus dados
+    <div className="bg-[#080808] text-gray-100 min-h-screen">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-8 pb-6 border-b border-[#1f1f23]">
+          <div>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#D4AF37]/25 bg-[#121214]/80 mb-3">
+              <Sparkles size={12} className="text-[#D4AF37]" />
+              <span className="text-[10px] uppercase tracking-[0.28em] font-cinzel text-[#D4AF37] font-semibold">
+                Gestão Memorare
               </span>
             </div>
+            <h1 className="text-3xl sm:text-4xl font-serif font-light text-white tracking-tight">
+              Painel <span className="italic text-gold-gradient font-normal">Administrativo</span>
+            </h1>
+            <p className="text-sm text-gray-400 mt-1 font-light">
+              Gerencie catálogo, estoque, pedidos e clientes da loja
+            </p>
+          </div>
+          <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs uppercase tracking-wider font-cinzel font-semibold bg-[#D4AF37]/15 text-[#D4AF37] border border-[#D4AF37]/30">
+            Admin Logado
+          </span>
+        </div>
 
-            <div className="flex flex-wrap gap-3 mb-5">
-              <div className="relative flex-1 min-w-[200px]">
-                <Search
-                  size={16}
-                  className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+        {message && (
+          <div
+            role="alert"
+            className={`fixed top-24 right-6 z-50 max-w-sm shadow-xl p-4 rounded-xl flex items-center gap-3 backdrop-blur-md ${
+              message.type === 'success'
+                ? 'bg-[#121214]/95 text-emerald-300 border border-emerald-500/40'
+                : 'bg-[#121214]/95 text-red-300 border border-red-500/40'
+            }`}
+          >
+            {message.type === 'success' ? <CheckCircle2 size={20} /> : <AlertCircle size={20} />}
+            <span className="text-sm font-medium">{message.text}</span>
+          </div>
+        )}
+
+        <div className="flex flex-wrap gap-2.5 mb-8" role="tablist">
+          {tabs.map(([key, label]) => (
+            <button
+              key={key}
+              role="tab"
+              aria-selected={tab === key}
+              onClick={() => {
+                if (key === 'orders') setOrdersManualReviewOnly(false);
+                setTab(key);
+              }}
+              className={`px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.16em] font-cinzel transition-all duration-300 ${
+                tab === key
+                  ? 'bg-[#D4AF37] text-[#080808] font-semibold shadow-[0_0_20px_rgba(212,175,55,0.35)] border border-[#D4AF37]'
+                  : 'bg-[#121214] text-gray-300 border border-[#27272a] hover:border-[#D4AF37]/50 hover:text-white'
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+
+        {tab === 'dashboard' && (
+          <AdminDashboard
+            onOpenManualReviewOrders={() => {
+              setOrdersManualReviewOnly(true);
+              setTab('orders');
+            }}
+          />
+        )}
+
+        {tab === 'orders' && (
+          <AdminOrders onMessage={setMessage} initialManualReviewOnly={ordersManualReviewOnly} />
+        )}
+
+        {tab === 'customers' && <AdminCustomers />}
+
+        {tab === 'coupons' && <AdminCoupons onMessage={setMessage} />}
+
+        {tab === 'catalog' && (
+          <AdminBrandsCategories
+            brands={brands}
+            categories={categories}
+            onRefresh={fetchOptions}
+            onMessage={setMessage}
+          />
+        )}
+
+        {tab === 'products' && (
+          <div className="space-y-6">
+            <Accordion
+              title="Cadastrar Novo Produto"
+              icon={<PlusCircle className="text-[#D4AF37]" size={24} />}
+              open={isCreateOpen}
+              onToggle={() => setIsCreateOpen((v) => !v)}
+            >
+              <form onSubmit={handleSubmit} className="space-y-6 pt-4">
+                <ProductFields
+                  data={formData}
+                  setData={setFormData}
+                  brands={brands}
+                  categories={categories}
+                  preview={imagePreview}
+                  setPreview={setImagePreview}
+                  fileInputRef={fileInputRef}
+                  onFileChange={handleImageChange}
+                  onRemove={removeImage}
+                  onUrlTyped={clearFile}
                 />
-                <input
-                  value={prodSearch}
-                  onChange={(e) => setProdSearch(e.target.value)}
-                  placeholder="Buscar por nome ou descrição..."
-                  className={`${filterSelectClass} w-full pl-9`}
-                />
+
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="w-full py-3 px-4 bg-[#D4AF37] text-[#080808] font-semibold uppercase tracking-wider text-xs font-cinzel rounded-xl hover:bg-[#E5C358] shadow-[0_0_20px_rgba(212,175,55,0.25)] disabled:opacity-50 disabled:cursor-not-allowed transition-all flex justify-center items-center gap-2"
+                >
+                  {loading ? 'Cadastrando...' : 'Cadastrar Perfume'}
+                </button>
+              </form>
+            </Accordion>
+
+            {/* Filtros e tabela paginada de produtos */}
+            <div className="bg-[#121214] shadow-sm rounded-2xl border border-[#27272a] p-6">
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+                <h2 className="text-lg font-serif font-semibold text-white">
+                  Catálogo de Produtos
+                </h2>
+                <span className="text-xs text-gray-400">
+                  Clique em um produto para editar seus dados
+                </span>
               </div>
 
-              <select
-                value={filterBrandId}
-                onChange={(e) => {
-                  setFilterBrandId(e.target.value);
-                  setProdPage(1);
-                }}
-                className={filterSelectClass}
-                aria-label="Filtrar por marca"
-              >
-                <option value="">Todas as marcas</option>
-                {brands.map((b) => (
-                  <option key={b.id} value={b.id}>
-                    {b.name}
-                  </option>
-                ))}
-              </select>
+              <div className="flex flex-wrap gap-3 mb-5">
+                <div className="relative flex-1 min-w-[200px]">
+                  <Search
+                    size={16}
+                    className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400"
+                  />
+                  <input
+                    value={prodSearch}
+                    onChange={(e) => setProdSearch(e.target.value)}
+                    placeholder="Buscar por nome ou descrição..."
+                    className={`${filterSelectClass} w-full pl-9`}
+                  />
+                </div>
 
-              <select
-                value={filterCategoryId}
-                onChange={(e) => {
-                  setFilterCategoryId(e.target.value);
-                  setProdPage(1);
-                }}
-                className={filterSelectClass}
-                aria-label="Filtrar por categoria"
-              >
-                <option value="">Todas as categorias</option>
-                {categories.map((c) => (
-                  <option key={c.id} value={c.id}>
-                    {c.name}
-                  </option>
-                ))}
-              </select>
-
-              <select
-                value={filterActive}
-                onChange={(e) => {
-                  setFilterActive(e.target.value as '' | 'true' | 'false');
-                  setProdPage(1);
-                }}
-                className={filterSelectClass}
-                aria-label="Filtrar por status"
-              >
-                <option value="">Ativos e inativos</option>
-                <option value="true">Somente ativos</option>
-                <option value="false">Somente inativos</option>
-              </select>
-
-              <label className="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-700 text-sm text-gray-700 dark:text-gray-300 cursor-pointer select-none">
-                <input
-                  type="checkbox"
-                  checked={filterLowStock}
+                <select
+                  value={filterBrandId}
                   onChange={(e) => {
-                    setFilterLowStock(e.target.checked);
+                    setFilterBrandId(e.target.value);
                     setProdPage(1);
                   }}
-                  className="rounded text-indigo-600 focus:ring-indigo-500"
-                />
-                <span>Estoque baixo (≤ 5)</span>
-              </label>
-            </div>
-
-            {prodError && (
-              <div
-                role="alert"
-                className="mb-4 p-3 rounded-lg bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800 text-sm text-red-700 dark:text-red-300 flex items-center justify-between"
-              >
-                <span>{prodError}</span>
-                <button
-                  onClick={fetchAdminProducts}
-                  className="px-3 py-1 rounded bg-red-600 text-white text-xs font-medium"
+                  className={filterSelectClass}
+                  aria-label="Filtrar por marca"
                 >
-                  Tentar novamente
-                </button>
+                  <option value="">Todas as marcas</option>
+                  {brands.map((b) => (
+                    <option key={b.id} value={b.id}>
+                      {b.name}
+                    </option>
+                  ))}
+                </select>
+
+                <select
+                  value={filterCategoryId}
+                  onChange={(e) => {
+                    setFilterCategoryId(e.target.value);
+                    setProdPage(1);
+                  }}
+                  className={filterSelectClass}
+                  aria-label="Filtrar por categoria"
+                >
+                  <option value="">Todas as categorias</option>
+                  {categories.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {c.name}
+                    </option>
+                  ))}
+                </select>
+
+                <select
+                  value={filterActive}
+                  onChange={(e) => {
+                    setFilterActive(e.target.value as '' | 'true' | 'false');
+                    setProdPage(1);
+                  }}
+                  className={filterSelectClass}
+                  aria-label="Filtrar por status"
+                >
+                  <option value="">Ativos e inativos</option>
+                  <option value="true">Somente ativos</option>
+                  <option value="false">Somente inativos</option>
+                </select>
+
+                <label className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-[#27272a] bg-[#080808] text-sm text-gray-300 cursor-pointer select-none hover:border-[#D4AF37]/50 transition-colors">
+                  <input
+                    type="checkbox"
+                    checked={filterLowStock}
+                    onChange={(e) => {
+                      setFilterLowStock(e.target.checked);
+                      setProdPage(1);
+                    }}
+                    className="rounded accent-[#D4AF37] focus:ring-[#D4AF37]"
+                  />
+                  <span>Estoque baixo (≤ 5)</span>
+                </label>
               </div>
-            )}
 
-            <div className="overflow-x-auto">
-              <table className="w-full text-sm text-left">
-                <thead className="bg-gray-50 dark:bg-gray-800/50 text-xs uppercase text-gray-500 dark:text-gray-400">
-                  <tr>
-                    <th className="px-4 py-3">Produto</th>
-                    <th className="px-4 py-3">Marca / Categoria</th>
-                    <th className="px-4 py-3 text-right">Preço</th>
-                    <th className="px-4 py-3 text-center">Estoque</th>
-                    <th className="px-4 py-3 text-center">Status</th>
-                    <th className="px-4 py-3 text-right">Ações</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-gray-100 dark:divide-gray-800 text-gray-700 dark:text-gray-300">
-                  {prodLoading && products.length === 0 && (
-                    <tr>
-                      <td colSpan={6} className="px-4 py-10 text-center text-gray-500">
-                        Carregando produtos...
-                      </td>
-                    </tr>
-                  )}
-                  {!prodLoading && products.length === 0 && (
-                    <tr>
-                      <td colSpan={6} className="px-4 py-10 text-center text-gray-500">
-                        Nenhum produto encontrado para os filtros selecionados.
-                      </td>
-                    </tr>
-                  )}
-                  {products.map((p) => {
-                    const isSelected = selectedProductId === p.id && isEditOpen;
-                    return (
-                      <tr
-                        key={p.id}
-                        onClick={() => handleOpenProductEdit(p)}
-                        className={`cursor-pointer transition-colors hover:bg-gray-50 dark:hover:bg-gray-800/40 ${
-                          isSelected ? 'bg-indigo-50/60 dark:bg-indigo-950/30' : ''
-                        }`}
-                      >
-                        <td className="px-4 py-3">
-                          <div className="flex items-center gap-3">
-                            {p.image ? (
-                              <img
-                                src={p.image}
-                                alt={p.name}
-                                className="h-11 w-11 rounded-lg object-cover bg-gray-100 dark:bg-gray-800 shrink-0"
-                              />
-                            ) : (
-                              <div className="h-11 w-11 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center text-gray-400 shrink-0">
-                                <Package size={18} />
-                              </div>
-                            )}
-                            <div>
-                              <div className="font-medium text-gray-900 dark:text-gray-100">
-                                {p.name}
-                              </div>
-                              <div className="text-xs text-gray-400">
-                                {p.volume || '100ml'} · {p.concentration || 'EDP'}
-                              </div>
-                            </div>
-                          </div>
-                        </td>
-                        <td className="px-4 py-3">
-                          <div className="text-gray-900 dark:text-gray-100">
-                            {p.brand?.name || '—'}
-                          </div>
-                          <div className="text-xs text-gray-500">{p.category?.name || '—'}</div>
-                        </td>
-                        <td className="px-4 py-3 text-right whitespace-nowrap">
-                          {p.promotionalPrice ? (
-                            <div>
-                              <span className="font-semibold text-emerald-600 dark:text-emerald-400">
-                                {formatBRL(Number(p.promotionalPrice))}
-                              </span>
-                              <span className="block text-xs text-gray-400 line-through">
-                                {formatBRL(Number(p.price))}
-                              </span>
-                            </div>
-                          ) : (
-                            <span className="font-semibold text-gray-900 dark:text-gray-100">
-                              {formatBRL(Number(p.price))}
-                            </span>
-                          )}
-                        </td>
-                        <td className="px-4 py-3 text-center">
-                          <span
-                            className={`px-2.5 py-1 rounded-full text-xs font-semibold ${
-                              p.stock === 0
-                                ? 'bg-red-100 text-red-800 dark:bg-red-950 dark:text-red-300'
-                                : p.stock <= 5
-                                ? 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
-                                : 'bg-gray-100 text-gray-800 dark:bg-gray-800 dark:text-gray-200'
-                            }`}
-                          >
-                            {p.stock} un.
-                          </span>
-                        </td>
-                        <td className="px-4 py-3 text-center">
-                          <span
-                            className={`px-2.5 py-1 rounded-full text-xs font-semibold ${
-                              p.isActive
-                                ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
-                                : 'bg-gray-200 text-gray-700 dark:bg-gray-800 dark:text-gray-400'
-                            }`}
-                          >
-                            {p.isActive ? 'Ativo' : 'Inativo'}
-                          </span>
-                        </td>
-                        <td
-                          className="px-4 py-3 text-right whitespace-nowrap"
-                          onClick={(e) => e.stopPropagation()}
-                        >
-                          <div className="inline-flex items-center gap-2">
-                            <button
-                              type="button"
-                              onClick={() => handleOpenProductEdit(p)}
-                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/40 hover:bg-indigo-100 dark:hover:bg-indigo-900/50"
-                            >
-                              <Pencil size={13} /> Editar
-                            </button>
-                            <button
-                              type="button"
-                              disabled={togglingId === p.id}
-                              onClick={() => handleToggleProductActive(p)}
-                              className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors disabled:opacity-50 ${
-                                p.isActive
-                                  ? 'text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 hover:bg-amber-100'
-                                  : 'text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-100'
-                              }`}
-                            >
-                              <Power size={13} />
-                              {p.isActive ? 'Desativar' : 'Reativar'}
-                            </button>
-                          </div>
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
-
-            {prodPagination && prodPagination.totalPages > 1 && (
-              <div className="flex items-center justify-between mt-4 text-sm text-gray-600 dark:text-gray-300">
-                <span>
-                  {prodPagination.total} produtos · página {prodPagination.page} de{' '}
-                  {prodPagination.totalPages}
-                </span>
-                <div className="flex gap-2">
+              {prodError && (
+                <div
+                  role="alert"
+                  className="mb-4 p-3 rounded-xl bg-red-950/30 border border-red-800/60 text-sm text-red-300 flex items-center justify-between"
+                >
+                  <span>{prodError}</span>
                   <button
-                    disabled={prodPage <= 1}
-                    onClick={() => setProdPage((p) => p - 1)}
-                    className="px-3 py-1.5 rounded-lg border border-gray-300 dark:border-gray-700 disabled:opacity-40"
+                    onClick={fetchAdminProducts}
+                    className="px-3 py-1 rounded-lg bg-red-600 text-white text-xs font-medium hover:bg-red-700"
                   >
-                    Anterior
-                  </button>
-                  <button
-                    disabled={prodPage >= prodPagination.totalPages}
-                    onClick={() => setProdPage((p) => p + 1)}
-                    className="px-3 py-1.5 rounded-lg border border-gray-300 dark:border-gray-700 disabled:opacity-40"
-                  >
-                    Próxima
+                    Tentar novamente
                   </button>
                 </div>
-              </div>
-            )}
-          </div>
+              )}
 
-          <div ref={editSectionRef}>
-            {selectedProductId && (
-              <Accordion
-                title={`Editar Produto: ${editData.name || ''}`}
-                icon={<Pencil className="text-indigo-600 dark:text-indigo-400" size={24} />}
-                open={isEditOpen}
-                onToggle={() => setIsEditOpen((v) => !v)}
-              >
-                <form onSubmit={handleUpdate} className="space-y-6">
-                  <ProductFields
-                    data={editData}
-                    setData={setEditData}
-                    brands={brands}
-                    categories={categories}
-                    preview={editPreview}
-                    setPreview={setEditPreview}
-                    fileInputRef={editFileInputRef}
-                    onFileChange={handleEditImageChange}
-                    onRemove={removeEditImage}
-                    onUrlTyped={clearEditFile}
-                  />
-                  <div className="flex gap-3">
+              <div className="overflow-x-auto">
+                <table className="w-full text-sm text-left">
+                  <thead className="bg-[#18181b] text-xs uppercase tracking-wider text-gray-400 border-b border-[#27272a]">
+                    <tr>
+                      <th className="px-4 py-3">Produto</th>
+                      <th className="px-4 py-3">Marca / Categoria</th>
+                      <th className="px-4 py-3 text-right">Preço</th>
+                      <th className="px-4 py-3 text-center">Estoque</th>
+                      <th className="px-4 py-3 text-center">Status</th>
+                      <th className="px-4 py-3 text-right">Ações</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#222226] text-gray-300">
+                    {prodLoading && products.length === 0 && (
+                      <tr>
+                        <td colSpan={6} className="px-4 py-10 text-center text-gray-400">
+                          Carregando produtos...
+                        </td>
+                      </tr>
+                    )}
+                    {!prodLoading && products.length === 0 && (
+                      <tr>
+                        <td colSpan={6} className="px-4 py-10 text-center text-gray-400">
+                          Nenhum produto encontrado para os filtros selecionados.
+                        </td>
+                      </tr>
+                    )}
+                    {products.map((p) => {
+                      const isSelected = selectedProductId === p.id && isEditOpen;
+                      return (
+                        <tr
+                          key={p.id}
+                          onClick={() => handleOpenProductEdit(p)}
+                          className={`cursor-pointer transition-colors hover:bg-[#18181b] ${
+                            isSelected ? 'bg-[#D4AF37]/10' : ''
+                          }`}
+                        >
+                          <td className="px-4 py-3">
+                            <div className="flex items-center gap-3">
+                              {p.image ? (
+                                <img
+                                  src={p.image}
+                                  alt={p.name}
+                                  className="h-11 w-11 rounded-lg object-cover bg-[#18181b] border border-[#27272a] shrink-0"
+                                />
+                              ) : (
+                                <div className="h-11 w-11 rounded-lg bg-[#18181b] border border-[#27272a] flex items-center justify-center text-gray-400 shrink-0">
+                                  <Package size={18} />
+                                </div>
+                              )}
+                              <div>
+                                <div className="font-medium text-white">
+                                  {p.name}
+                                </div>
+                                <div className="text-xs text-gray-400">
+                                  {p.volume || '100ml'} · {p.concentration || 'EDP'}
+                                </div>
+                              </div>
+                            </div>
+                          </td>
+                          <td className="px-4 py-3">
+                            <div className="text-gray-100">
+                              {p.brand?.name || '—'}
+                            </div>
+                            <div className="text-xs text-gray-400">{p.category?.name || '—'}</div>
+                          </td>
+                          <td className="px-4 py-3 text-right whitespace-nowrap">
+                            {p.promotionalPrice ? (
+                              <div>
+                                <span className="font-semibold text-[#D4AF37]">
+                                  {formatBRL(Number(p.promotionalPrice))}
+                                </span>
+                                <span className="block text-xs text-gray-500 line-through">
+                                  {formatBRL(Number(p.price))}
+                                </span>
+                              </div>
+                            ) : (
+                              <span className="font-semibold text-white">
+                                {formatBRL(Number(p.price))}
+                              </span>
+                            )}
+                          </td>
+                          <td className="px-4 py-3 text-center">
+                            <span
+                              className={`px-2.5 py-1 rounded-full text-xs font-semibold ${
+                                p.stock === 0
+                                  ? 'bg-red-950/60 text-red-300 border border-red-800/50'
+                                  : p.stock <= 5
+                                  ? 'bg-amber-950/60 text-amber-300 border border-amber-800/50'
+                                  : 'bg-[#18181b] text-gray-200 border border-[#27272a]'
+                              }`}
+                            >
+                              {p.stock} un.
+                            </span>
+                          </td>
+                          <td className="px-4 py-3 text-center">
+                            <span
+                              className={`px-2.5 py-1 rounded-full text-xs font-semibold ${
+                                p.isActive
+                                  ? 'bg-emerald-950/60 text-emerald-300 border border-emerald-800/50'
+                                  : 'bg-[#18181b] text-gray-400 border border-[#27272a]'
+                              }`}
+                            >
+                              {p.isActive ? 'Ativo' : 'Inativo'}
+                            </span>
+                          </td>
+                          <td
+                            className="px-4 py-3 text-right whitespace-nowrap"
+                            onClick={(e) => e.stopPropagation()}
+                          >
+                            <div className="inline-flex items-center gap-2">
+                              <button
+                                type="button"
+                                onClick={() => handleOpenProductEdit(p)}
+                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-[#D4AF37] bg-[#D4AF37]/10 border border-[#D4AF37]/30 hover:bg-[#D4AF37]/20 transition-colors"
+                              >
+                                <Pencil size={13} /> Editar
+                              </button>
+                              <button
+                                type="button"
+                                disabled={togglingId === p.id}
+                                onClick={() => handleToggleProductActive(p)}
+                                className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors disabled:opacity-50 ${
+                                  p.isActive
+                                    ? 'text-amber-300 bg-amber-950/40 border border-amber-800/50 hover:bg-amber-900/50'
+                                    : 'text-emerald-300 bg-emerald-950/40 border border-emerald-800/50 hover:bg-emerald-900/50'
+                                }`}
+                              >
+                                <Power size={13} />
+                                {p.isActive ? 'Desativar' : 'Reativar'}
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+
+              {prodPagination && prodPagination.totalPages > 1 && (
+                <div className="flex items-center justify-between mt-4 text-sm text-gray-300">
+                  <span>
+                    {prodPagination.total} produtos · página {prodPagination.page} de{' '}
+                    {prodPagination.totalPages}
+                  </span>
+                  <div className="flex gap-2">
                     <button
-                      type="submit"
-                      disabled={editLoading}
-                      className="flex-1 py-3 px-4 bg-indigo-600 text-white font-medium rounded-lg hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+                      disabled={prodPage <= 1}
+                      onClick={() => setProdPage((p) => p - 1)}
+                      className="px-3.5 py-1.5 rounded-xl border border-[#27272a] bg-[#080808] hover:border-[#D4AF37]/50 disabled:opacity-40 transition-colors"
                     >
-                      {editLoading ? 'Salvando...' : 'Salvar Alterações'}
+                      Anterior
                     </button>
                     <button
-                      type="button"
-                      onClick={() => {
-                        setIsEditOpen(false);
-                        setSelectedProductId('');
-                      }}
-                      className="py-3 px-6 rounded-lg border border-gray-300 dark:border-gray-700 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800"
+                      disabled={prodPage >= prodPagination.totalPages}
+                      onClick={() => setProdPage((p) => p + 1)}
+                      className="px-3.5 py-1.5 rounded-xl border border-[#27272a] bg-[#080808] hover:border-[#D4AF37]/50 disabled:opacity-40 transition-colors"
                     >
-                      Fechar
+                      Próxima
                     </button>
                   </div>
-                </form>
-              </Accordion>
-            )}
+                </div>
+              )}
+            </div>
+
+            <div ref={editSectionRef}>
+              {selectedProductId && (
+                <Accordion
+                  title={`Editar Produto: ${editData.name || ''}`}
+                  icon={<Pencil className="text-[#D4AF37]" size={24} />}
+                  open={isEditOpen}
+                  onToggle={() => setIsEditOpen((v) => !v)}
+                >
+                  <form onSubmit={handleUpdate} className="space-y-6 pt-4">
+                    <ProductFields
+                      data={editData}
+                      setData={setEditData}
+                      brands={brands}
+                      categories={categories}
+                      preview={editPreview}
+                      setPreview={setEditPreview}
+                      fileInputRef={editFileInputRef}
+                      onFileChange={handleEditImageChange}
+                      onRemove={removeEditImage}
+                      onUrlTyped={clearEditFile}
+                    />
+                    <div className="flex gap-3">
+                      <button
+                        type="submit"
+                        disabled={editLoading}
+                        className="flex-1 py-3 px-4 bg-[#D4AF37] text-[#080808] font-semibold uppercase tracking-wider text-xs font-cinzel rounded-xl hover:bg-[#E5C358] shadow-[0_0_20px_rgba(212,175,55,0.25)] disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+                      >
+                        {editLoading ? 'Salvando...' : 'Salvar Alterações'}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setIsEditOpen(false);
+                          setSelectedProductId('');
+                        }}
+                        className="py-3 px-6 rounded-xl border border-[#27272a] bg-[#080808] text-sm font-medium text-gray-300 hover:border-[#D4AF37]/50 hover:text-white transition-colors"
+                      >
+                        Fechar
+                      </button>
+                    </div>
+                  </form>
+                </Accordion>
+              )}
+            </div>
           </div>
-        </div>
-      )}
+        )}
+      </div>
     </div>
   );
 }
