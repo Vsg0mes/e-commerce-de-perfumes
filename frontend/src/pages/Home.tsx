@@ -569,7 +569,7 @@ export function Home() {
                   </div>
                   <button
                     type="submit"
-                    className="w-full py-2 rounded-lg bg-[#1f1f23] hover:bg-[#D4AF37] hover:text-[#080808] text-xs font-medium text-gray-200 transition-colors"
+                    className="w-full py-2 rounded-lg bg-[#27272a] border border-[#D4AF37]/30 hover:bg-[#D4AF37] hover:text-[#080808] text-xs font-cinzel uppercase tracking-wider font-semibold text-gray-200 transition-colors"
                   >
                     Filtrar preço
                   </button>
